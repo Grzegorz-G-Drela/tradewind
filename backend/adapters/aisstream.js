@@ -45,7 +45,7 @@ let ws;
 const USE_MOCK = process.env.USE_MOCK === 'true';
 
 const lastWriteTime = new Map();
-const THROTTLE_MS = 60 * 1000;
+const THROTTLE_MS = 3 * 60 * 1000;
 const currentlyDocked = new Map();
 
 function trimmedName(rawName) {
