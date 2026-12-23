@@ -27,7 +27,7 @@ export const REGIONS = {
     },
     'new-zealand': {
         name: 'New Zealand',
-        boundingBox: [[-49.7, 163.5], [-31.3, 180.0]],
+        boundingBox: [[-49.5, 163.5], [-31.3, 180.0]],
         preciseArea: [
             [163.740, -46.147],
             [168.838, -49.440],
