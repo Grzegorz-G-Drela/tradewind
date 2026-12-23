@@ -45,7 +45,7 @@ let ws;
 const USE_MOCK = process.env.USE_MOCK === 'true';
 
 const lastWriteTime = new Map();
-const THROTTLE_MS = 60 * 1000;
+const THROTTLE_MS = 3 * 60 * 1000;
 const currentlyDocked = new Map();
 
 function trimmedName(rawName) {
@@ -96,10 +96,12 @@ function connectAIS() {
     const boundingBoxes = Object.values(REGIONS).map(r => r.boundingBox);
 
     if (!USE_MOCK) {
-        ws = new WebSocket('wss://stream.aisstream.io/v0/stream');
+        ws = new WebSocket('wss://ais.openwaters.io/v0/stream', {
+            headers: {'User-Agent': `Tradewind/1.0 (${process.env.CONTACT_EMAIL})`},
+        });
         ws.on('open', () => {
             const subscriptionMessage = {
-                APIKey: process.env.AISSTREAM_API_KEY,
+                APIKey: process.env.OPENWATERS_API_KEY,
                 BoundingBoxes: boundingBoxes,
             };
             ws.send(JSON.stringify(subscriptionMessage));
